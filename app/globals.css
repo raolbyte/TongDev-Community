@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Brutalism */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 0%; /* #000000 */
+    --primary: 0 0% 0%; /* #000000 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 100% 39%; /* #C90000 - Dark Red */
+    --secondary-foreground: 0 0% 100%;
+    --secondary3: 204 75% 41%; /* #1F72B6 - Blue */
+    --secondary3-foreground: 0 0% 100%;
+    --muted: 0 0% 96%; /* #F5F5F5 */
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 0%; /* #000000 */
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --text-bold: 24 100% 76%; /* #FFCBA2 */
+    --text-bold-stroke: 0 0% 0%; /* #000000 */
+  }
+
+  .dark {
+    /* Dark Mode - Brutalism (Softer Dark) */
+    --background: 0 0% 9%; /* #171717 - Dark gray instead of pure black */
+    --foreground: 0 0% 98%; /* #FAFAFA - Slightly off-white */
+    --primary: 0 0% 98%; /* #FAFAFA */
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 100% 39%; /* #C90000 - Dark Red */
+    --secondary-foreground: 0 0% 100%;
+    --secondary3: 204 75% 41%; /* #1F72B6 - Blue */
+    --secondary3-foreground: 0 0% 100%;
+    --muted: 0 0% 15%; /* #262626 - Lighter muted */
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 90%; /* #E5E5E5 - Softer border */
+    --input: 0 0% 90%;
+    --ring: 0 0% 90%;
+    --text-bold: 24 100% 76%; /* #FFCBA2 */
+    --text-bold-stroke: 0 0% 0% / 0; /* transparent */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  /* Brutalism - Bold Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold;
+  }
+
+  /* Heading styles with text-bold color and effects */
+  h1,
+  h2,
+  h3 {
+    color: hsl(var(--text-bold));
+  }
+
+  /* Light Mode - Text Stroke for readability */
+  :root h1,
+  :root h2,
+  :root h3 {
+    -webkit-text-stroke: 2px hsl(var(--text-bold-stroke));
+    paint-order: stroke fill;
+    text-shadow:
+      -2px -2px 0 #000,
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000,
+      0 0 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Dark Mode - No Stroke */
+  .dark h1,
+  .dark h2,
+  .dark h3 {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+
+  /* Code blocks */
+  code {
+    @apply font-code text-sm;
+  }
+
+  /* Brutalism - No border radius */
+  button,
+  input,
+  textarea,
+  select {
+    border-radius: 0 !important;
+  }
+}
+
+@layer components {
+  /* Button Styles - Brutalism with Shadow */
+  .btn {
+    @apply font-bold border-2 px-4 py-2 transition-all;
+    border-radius: 0 !important;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground border-primary hover:bg-foreground hover:text-background;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground border-secondary hover:bg-foreground hover:text-background hover:border-foreground;
+  }
+
+  /* Card Styles - Brutalism with Shadow */
+  .card {
+    @apply border-2 border-border bg-background;
+    border-radius: 0 !important;
+  }
+
+  .card-shadow {
+    box-shadow: 4px 4px 0 black;
+    transition: all 0.2s ease;
+  }
+
+  .card-shadow:hover {
+    box-shadow: 6px 6px 0 black;
+    transform: translate(-2px, -2px);
+  }
+
+  /* Input Styles - Brutalism */
+  .input {
+    @apply border-2 border-border bg-background text-foreground px-4 py-2 focus:outline-none focus:border-primary;
+    border-radius: 0 !important;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-block px-2 py-1 text-xs font-bold border-2 border-border;
+    border-radius: 0 !important;
+  }
+
+  .badge-blue {
+    @apply bg-secondary3 text-secondary3-foreground border-secondary3;
+  }
+
+  .badge-red {
+    @apply bg-secondary text-secondary-foreground border-secondary;
+  }
+
+  /* Blog Card Styles */
+  .blog-card {
+    @apply border-2 border-black bg-background overflow-hidden;
+    box-shadow: 4px 4px 0 black;
+    transition: all 0.2s ease;
+  }
+
+  .blog-card:hover {
+    box-shadow: 6px 6px 0 black;
+    transform: translate(-2px, -2px);
+  }
+
+  .blog-card-featured {
+    @apply border-black;
+    box-shadow: 4px 4px 0 black;
+  }
+
+  .blog-card-featured:hover {
+    box-shadow: 6px 6px 0 black;
+  }
+
+  /* Developer Card Styles */
+  .developer-card {
+    @apply border-2 border-black bg-background p-6;
+    box-shadow: 4px 4px 0 black;
+    transition: all 0.2s ease;
+  }
+
+  .developer-card:hover {
+    box-shadow: 6px 6px 0 black;
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Text Bold Color - For titles and important text */
+  .text-bold-color {
+    color: hsl(var(--text-bold));
+  }
+
+  /* Light Mode - Text Stroke for text-bold-color */
+  :root .text-bold-color {
+    -webkit-text-stroke: 2px hsl(var(--text-bold-stroke));
+    paint-order: stroke fill;
+    text-shadow:
+      -2px -2px 0 #000,
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000,
+      0 0 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Dark Mode - No Stroke for text-bold-color */
+  .dark .text-bold-color {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+
+  /* Infinite Scroll Animation */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 40s linear infinite;
+  }
+
+  .animate-scroll-fast {
+    animation: scroll 10s linear infinite;
+  }
+
+  .pause-animation:hover {
+    animation-play-state: paused;
+  }
+
+  /* Tech Icon Base */
+  .tech-icon {
+    @apply p-6 flex items-center justify-center;
+    transition: transform 0.2s ease;
+  }
+
+  /* Icon Glow Effects - Matching Each Tech Color (Dark Mode Only) */
+  .dark .tech-icon-react i {
+    filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.6)) drop-shadow(0 0 16px rgba(97, 218, 251, 0.3));
+  }
+
+  .dark .tech-icon-next i {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.2));
+  }
+
+  .dark .tech-icon-astro i {
+    filter: drop-shadow(0 0 8px rgba(255, 93, 1, 0.6)) drop-shadow(0 0 16px rgba(188, 82, 238, 0.4));
+  }
+
+  .dark .tech-icon-vue i {
+    filter: drop-shadow(0 0 8px rgba(65, 184, 131, 0.6)) drop-shadow(0 0 16px rgba(65, 184, 131, 0.3));
+  }
+
+  .dark .tech-icon-ts i {
+    filter: drop-shadow(0 0 8px rgba(49, 120, 198, 0.6)) drop-shadow(0 0 16px rgba(49, 120, 198, 0.3));
+  }
+
+  .dark .tech-icon-tailwind i {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.3));
+  }
+
+  .dark .tech-icon-html i {
+    filter: drop-shadow(0 0 8px rgba(227, 79, 38, 0.6)) drop-shadow(0 0 16px rgba(227, 79, 38, 0.3));
+  }
+
+  .dark .tech-icon-node i {
+    filter: drop-shadow(0 0 8px rgba(104, 160, 99, 0.6)) drop-shadow(0 0 16px rgba(104, 160, 99, 0.3));
+  }
+
+  .dark .tech-icon-express i {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.2));
+  }
+
+  .dark .tech-icon-python i {
+    filter: drop-shadow(0 0 8px rgba(255, 212, 59, 0.6)) drop-shadow(0 0 16px rgba(55, 118, 171, 0.4));
+  }
+
+  .dark .tech-icon-go i {
+    filter: drop-shadow(0 0 8px rgba(0, 173, 216, 0.6)) drop-shadow(0 0 16px rgba(0, 173, 216, 0.3));
+  }
+
+  .dark .tech-icon-php i {
+    filter: drop-shadow(0 0 8px rgba(119, 123, 180, 0.6)) drop-shadow(0 0 16px rgba(119, 123, 180, 0.3));
+  }
+
+  .dark .tech-icon-java i {
+    filter: drop-shadow(0 0 8px rgba(240, 81, 56, 0.6)) drop-shadow(0 0 16px rgba(240, 81, 56, 0.3));
+  }
+
+  .dark .tech-icon-postgres i {
+    filter: drop-shadow(0 0 8px rgba(49, 99, 140, 0.6)) drop-shadow(0 0 16px rgba(49, 99, 140, 0.3));
+  }
+
+  .dark .tech-icon-mysql i {
+    filter: drop-shadow(0 0 8px rgba(0, 117, 143, 0.6)) drop-shadow(0 0 16px rgba(244, 121, 32, 0.4));
+  }
+
+  .dark .tech-icon-mongo i {
+    filter: drop-shadow(0 0 8px rgba(71, 162, 72, 0.6)) drop-shadow(0 0 16px rgba(71, 162, 72, 0.3));
+  }
+
+  .dark .tech-icon-redis i {
+    filter: drop-shadow(0 0 8px rgba(220, 53, 45, 0.6)) drop-shadow(0 0 16px rgba(220, 53, 45, 0.3));
+  }
+
+  .dark .tech-icon-docker i {
+    filter: drop-shadow(0 0 8px rgba(33, 150, 243, 0.6)) drop-shadow(0 0 16px rgba(33, 150, 243, 0.3));
+  }
+
+  .dark .tech-icon-git i {
+    filter: drop-shadow(0 0 8px rgba(240, 80, 50, 0.6)) drop-shadow(0 0 16px rgba(240, 80, 50, 0.3));
+  }
+}
